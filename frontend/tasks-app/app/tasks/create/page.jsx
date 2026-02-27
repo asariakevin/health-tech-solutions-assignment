@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { useMutation } from "@tanstack/react-query";
 import {
   Container,
   Typography,
@@ -14,18 +13,12 @@ import {
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { createTask } from "@/lib/api/tasks";
-
-// TODO: Move STATUS_OPTIONS to a shared constants file
-const STATUS_OPTIONS = [
-  "MAYBE",
-  "PENDING",
-  "IN_PROGRESS",
-  "COMPLETED",
-  "OVERDUE",
-];
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { STATUS_OPTIONS } from "@/constants";
 
 export default function CreateTaskPage() {
   const router = useRouter();
+  const queryClient = useQueryClient();
 
   const [task, setTask] = useState({
     title: "",
@@ -42,7 +35,8 @@ export default function CreateTaskPage() {
       if (err?.response?.data) setErrors(err.response.data);
     },
     onSuccess: (data) => {
-      router.push(`/tasks/${data.id}`);
+      queryClient.invalidateQueries({ queryKey: ["tasks"] });
+      router.push("/");
     },
   });
 
@@ -117,12 +111,7 @@ export default function CreateTaskPage() {
           >
             {mutation.isLoading ? "Creating..." : "Create Task"}
           </Button>
-          <Button
-            variant="outlined"
-            color="secondary"
-            component={Link}
-            href="/"
-          >
+          <Button variant="outlined" component={Link} href="/">
             Cancel
           </Button>
         </Box>
