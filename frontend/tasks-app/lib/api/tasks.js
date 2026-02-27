@@ -7,7 +7,7 @@ export function getTasks() {
 }
 
 export function getTask(id) {
-  return apiFetch(`/${TASKS_ROUTE}/${id}`);
+  return apiFetch(`${TASKS_ROUTE}/${id}`);
 }
 
 export function createTask(data) {
@@ -23,5 +23,5 @@ export function updateTask(data) {
   });
 }
 export function deleteTask(id) {
-  return apiFetch(`/${TASKS_ROUTE}/${id}`, { method: "DELETE" });
+  return apiFetch(`${TASKS_ROUTE}/${id}`, { method: "DELETE" });
 }
