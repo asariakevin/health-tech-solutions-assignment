@@ -52,9 +52,9 @@ export default function CreateTaskPage() {
 
   return (
     <Container maxWidth="sm" sx={{ mt: 4 }}>
-      <Box sx={{ display: "flex", justifyContent: "flex-end", mb: 3 }}>
-        <Typography variant="h5">Create Task</Typography>
-      </Box>
+      <Typography variant="h4" sx={{ mb: 2, textAlign: "left" }}>
+        Create Task
+      </Typography>
 
       <Box
         component="form"
@@ -121,7 +121,7 @@ export default function CreateTaskPage() {
             variant="outlined"
             color="secondary"
             component={Link}
-            href="/tasks"
+            href="/"
           >
             Cancel
           </Button>
