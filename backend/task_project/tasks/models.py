@@ -7,6 +7,7 @@ STATUS_CHOICES = [
     "PENDING",
     "IN_PROGRESS",
     "COMPLETED",
+    "OVERDUE",
 ]
 
 
