@@ -14,9 +14,11 @@ import Link from "next/link";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { deleteTask } from "@/lib/api/tasks";
 import { statusColorMap } from "@/utils/status-color-mapping";
+import { useRouter } from "next/navigation";
 
 export default function TaskListItem({ task }) {
   const queryClient = useQueryClient();
+  const router = useRouter();
 
   const mutation = useMutation({
     mutationFn: () => deleteTask(task.id),
@@ -27,6 +29,7 @@ export default function TaskListItem({ task }) {
 
   return (
     <Paper
+      onClick={() => router.push(`/tasks/${task.id}`)}
       elevation={2}
       sx={{
         p: 2,
@@ -34,6 +37,11 @@ export default function TaskListItem({ task }) {
         display: "flex",
         alignItems: "center",
         justifyContent: "space-between",
+        textDecoration: "none",
+        cursor: "pointer",
+        "&:hover": {
+          backgroundColor: "action.hover",
+        },
       }}
     >
       <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
@@ -47,13 +55,23 @@ export default function TaskListItem({ task }) {
       </Box>
 
       <Box>
-        <IconButton component={Link} href={`/tasks/${task.id}/edit`}>
+        <IconButton
+          component={Link}
+          href={`/tasks/edit/${task.id}`}
+          onClick={(e) => {
+            e.stopPropagation();
+            router.push(`/tasks/edit/${task.id}`);
+          }}
+        >
           <EditIcon />
         </IconButton>
 
         <IconButton
           color="error"
-          onClick={() => mutation.mutate()}
+          onClick={(e) => {
+            e.stopPropagation();
+            mutation.mutate();
+          }}
           disabled={mutation.isPending}
         >
           <DeleteIcon />
