@@ -1,6 +1,5 @@
 import { apiFetch } from "./client";
-
-const TASKS_ROUTE = "/tasks";
+import { TASKS_ROUTE } from "@/constants";
 
 export function getTasks() {
   return apiFetch(TASKS_ROUTE);
@@ -16,8 +15,8 @@ export function createTask(data) {
     body: JSON.stringify(data),
   });
 }
-export function updateTask(data) {
-  return apiFetch(TASKS_ROUTE, {
+export function updateTask(id, data) {
+  return apiFetch(`${TASKS_ROUTE}/${id}`, {
     method: "PUT",
     body: JSON.stringify(data),
   });
