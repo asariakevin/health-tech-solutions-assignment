@@ -9,7 +9,7 @@ from tasks.serializers import TaskSerializer
 def task_list(request):
 
     if request.method == "GET":
-        tasks = Task.objects.all()
+        tasks = Task.objects.all().order_by("-created_date")
         serializer = TaskSerializer(
             tasks,
             many=True,

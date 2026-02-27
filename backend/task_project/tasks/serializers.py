@@ -29,4 +29,3 @@ class TaskSerializer(serializers.ModelSerializer):
             "status",
         ]
         read_only_fields = ["id", "created_date"]
-        ordering = ["-created_date"]
